@@ -1,0 +1,27 @@
+{
+  "firefox_profile": "auto",
+  "headless": false,
+  "page_load_timeout": 30,
+  "implicit_wait": 10,
+  "rate_limits": {
+    "connection_send": 25,
+    "connection_accept": 50,
+    "message_send": 50,
+    "message_reply": 50,
+    "profile_view": 80,
+    "post_create": 10,
+    "post_like": 50,
+    "post_comment": 30,
+    "post_share": 20,
+    "search_people": 30,
+    "search_companies": 30,
+    "search_jobs": 30,
+    "job_view": 50,
+    "job_save": 30,
+    "job_apply": 10,
+    "feed_scroll": 50
+  },
+  "delay_range": [3.0, 8.0],
+  "screenshot_on_error": true,
+  "log_level": "INFO"
+}

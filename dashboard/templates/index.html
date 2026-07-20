@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Agent — Command Center</title>
+    <meta name="description" content="Premium LinkedIn automation dashboard for managing your network, messaging, content, and job search.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__brand">
+            <div class="sidebar__logo">in</div>
+            <h1 class="sidebar__title">LinkedIn Agent</h1>
+        </div>
+        <nav class="sidebar__nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <span class="nav-item__icon">📊</span>
+                <span class="nav-item__label">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="profile">
+                <span class="nav-item__icon">👤</span>
+                <span class="nav-item__label">Profile</span>
+            </a>
+            <a href="#" class="nav-item" data-section="network">
+                <span class="nav-item__icon">🤝</span>
+                <span class="nav-item__label">Network</span>
+            </a>
+            <a href="#" class="nav-item" data-section="messages">
+                <span class="nav-item__icon">💬</span>
+                <span class="nav-item__label">Messages</span>
+            </a>
+            <a href="#" class="nav-item" data-section="content">
+                <span class="nav-item__icon">📝</span>
+                <span class="nav-item__label">Content</span>
+            </a>
+            <a href="#" class="nav-item" data-section="search">
+                <span class="nav-item__icon">🔍</span>
+                <span class="nav-item__label">Search</span>
+            </a>
+            <a href="#" class="nav-item" data-section="jobs">
+                <span class="nav-item__icon">💼</span>
+                <span class="nav-item__label">Jobs</span>
+            </a>
+            <a href="#" class="nav-item" data-section="feed">
+                <span class="nav-item__icon">📰</span>
+                <span class="nav-item__label">Feed</span>
+            </a>
+            <a href="#" class="nav-item" data-section="notifications">
+                <span class="nav-item__icon">🔔</span>
+                <span class="nav-item__label">Notifications</span>
+            </a>
+            <a href="#" class="nav-item" data-section="campaigns">
+                <span class="nav-item__icon">🚀</span>
+                <span class="nav-item__label">Campaigns</span>
+            </a>
+            <a href="#" class="nav-item" data-section="settings">
+                <span class="nav-item__icon">⚙️</span>
+                <span class="nav-item__label">Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar__footer">
+            <div class="agent-status" id="agentStatusIndicator">
+                <span class="status-dot status-dot--stopped"></span>
+                <span id="agentStatusText">Stopped</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Header -->
+        <header class="header">
+            <button class="header__menu-btn" id="menuToggle">☰</button>
+            <h2 class="header__title" id="pageTitle">Dashboard</h2>
+            <div class="header__actions">
+                <button class="btn btn--primary" id="startBtn" onclick="startAgent()">▶ Start Agent</button>
+                <button class="btn btn--danger" id="stopBtn" onclick="stopAgent()" style="display:none;">⏹ Stop Agent</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section class="section active" id="section-dashboard">
+            <div class="grid grid--4">
+                <div class="card card--stat">
+                    <div class="card__icon" style="color:#00d4aa;">🟢</div>
+                    <div class="card__stat-content">
+                        <span class="card__stat-value" id="stat-status">Stopped</span>
+                        <span class="card__stat-label">Agent Status</span>
+                    </div>
+                </div>
+                <div class="card card--stat">
+                    <div class="card__icon" style="color:#0a66c2;">📊</div>
+                    <div class="card__stat-content">
+                        <span class="card__stat-value" id="stat-actions-today">0</span>
+                        <span class="card__stat-label">Actions Today</span>
+                    </div>
+                </div>
+                <div class="card card--stat">
+                    <div class="card__icon" style="color:#ffa502;">🤝</div>
+                    <div class="card__stat-content">
+                        <span class="card__stat-value" id="stat-connections">0</span>
+                        <span class="card__stat-label">Total Connections</span>
+                    </div>
+                </div>
+                <div class="card card--stat">
+                    <div class="card__icon" style="color:#ff4757;">💬</div>
+                    <div class="card__stat-content">
+                        <span class="card__stat-value" id="stat-messages">0</span>
+                        <span class="card__stat-label">Messages Logged</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid--2" style="margin-top: 1.5rem;">
+                <div class="card">
+                    <h3 class="card__title">Rate Limits</h3>
+                    <div id="rateLimitsContainer" class="rate-limits"></div>
+                </div>
+                <div class="card">
+                    <h3 class="card__title">Today's Activity</h3>
+                    <div id="todayActivityContainer" class="activity-list"></div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 class="card__title">Recent Actions</h3>
+                <div class="table-container">
+                    <table class="table" id="recentActionsTable">
+                        <thead>
+                            <tr><th>Time</th><th>Action</th><th>Target</th><th>Status</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section class="section" id="section-profile">
+            <div class="grid grid--2">
+                <div class="card">
+                    <h3 class="card__title">View Profile</h3>
+                    <div class="form-group">
+                        <label class="form-label">Profile URL</label>
+                        <input type="text" class="form-input" id="profileUrl" placeholder="https://linkedin.com/in/username">
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn--primary" onclick="viewProfile()">View Profile</button>
+                        <button class="btn btn--secondary" onclick="viewMyProfile()">My Profile</button>
+                    </div>
+                </div>
+                <div class="card" id="profileResultCard" style="display:none;">
+                    <h3 class="card__title" id="profileName">—</h3>
+                    <p class="text-secondary" id="profileHeadline">—</p>
+                    <p class="text-muted" id="profileLocation">—</p>
+                    <p class="text-small" id="profileAbout" style="margin-top:0.5rem;">—</p>
+                </div>
+            </div>
+            <div class="grid grid--2" style="margin-top:1.5rem;">
+                <div class="card">
+                    <h3 class="card__title">Edit Headline</h3>
+                    <div class="form-group">
+                        <label class="form-label">New Headline</label>
+                        <input type="text" class="form-input" id="editHeadline" placeholder="Software Engineer | Open Source Enthusiast">
+                    </div>
+                    <button class="btn btn--primary" onclick="editHeadline()">Update Headline</button>
+                </div>
+                <div class="card">
+                    <h3 class="card__title">Edit About</h3>
+                    <div class="form-group">
+                        <label class="form-label">New About Text</label>
+                        <textarea class="form-textarea" id="editAbout" placeholder="Tell your story..." rows="4"></textarea>
+                    </div>
+                    <button class="btn btn--primary" onclick="editAbout()">Update About</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Network Section -->
+        <section class="section" id="section-network">
+            <div class="grid grid--2">
+                <div class="card">
+                    <h3 class="card__title">Send Connection</h3>
+                    <div class="form-group">
+                        <label class="form-label">Profile URL</label>
+                        <input type="text" class="form-input" id="connectUrl" placeholder="https://linkedin.com/in/username">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Note (optional)</label>
+                        <textarea class="form-textarea" id="connectNote" placeholder="Hi, I'd like to connect..." rows="3"></textarea>
+                    </div>
+                    <button class="btn btn--primary" onclick="sendConnection()">Send Connection</button>
+                </div>
+                <div class="card">
+                    <h3 class="card__title">Accept Connections</h3>
+                    <div class="form-group">
+                        <label class="form-label">Limit (0 = all)</label>
+                        <input type="number" class="form-input" id="acceptLimit" value="0" min="0">
+                    </div>
+                    <button class="btn btn--primary" onclick="acceptConnections()">Accept Connections</button>
+                </div>
+            </div>
+            <div class="grid grid--2" style="margin-top:1.5rem;">
+                <div class="card">
+                    <h3 class="card__title">Pending Invitations</h3>
+                    <button class="btn btn--secondary btn--small" onclick="loadPending()">Refresh</button>
+                    <div id="pendingList" class="result-list" style="margin-top:0.75rem;"></div>
+                </div>
+                <div class="card">
+                    <h3 class="card__title">Sent Invitations</h3>
+                    <button class="btn btn--secondary btn--small" onclick="loadSent()">Refresh</button>
+                    <div id="sentList" class="result-list" style="margin-top:0.75rem;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Messages Section -->
+        <section class="section" id="section-messages">
+            <div class="grid grid--2">
+                <div class="card">
+                    <h3 class="card__title">Send Message</h3>
+                    <div class="form-group">
+                        <label class="form-label">Profile URL</label>
+                        <input type="text" class="form-input" id="msgProfileUrl" placeholder="https://linkedin.com/in/username">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-textarea" id="msgText" placeholder="Your message..." rows="4"></textarea>
+                    </div>
+                    <button class="btn btn--primary" onclick="sendMessage()">Send Message</button>
+                </div>
+                <div class="card">
+                    <h3 class="card__title">Read / Reply to Conversation</h3>
+                    <div class="form-group">
+                        <label class="form-label">Contact Name</label>
+                        <input type="text" class="form-input" id="readContact" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Reply (optional)</label>
+                        <textarea class="form-textarea" id="replyText" placeholder="Type your reply..." rows="3"></textarea>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn--primary" onclick="readConversation()">Read</button>
+                        <button class="btn btn--accent" onclick="replyConversation()">Reply</button>
+                    </div>
+                    <div id="conversationThread" class="result-list" style="margin-top:0.75rem;"></div>
+                </div>
+            </div>
+            <div class="card" style="margin-top:1.5rem;">
+                <h3 class="card__title">Recent Conversations</h3>
+                <button class="btn btn--secondary btn--small" onclick="loadConversations()">Refresh</button>
+                <div id="conversationsList" class="result-list" style="margin-top:0.75rem;"></div>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="section" id="section-content">
+            <div class="grid grid--2">
+                <div class="card">
+                    <h3 class="card__title">Create Post</h3>
+                    <div class="form-group">
+                        <label class="form-label">Post Content</label>
+                        <textarea class="form-textarea" id="postText" placeholder="What do you want to share?" rows="5"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Image Path (optional)</label>
+                        <input type="text" class="form-input" id="postImage" placeholder="C:\path\to\image.jpg">
+                    </div>
+                    <button class="btn btn--primary" onclick="createPost()">Publish Post</button>
+                </div>
+                <div class="card">
+                    <h3 class="card__title">Interact with Post</h3>
+                    <div class="form-group">
+                        <label class="form-label">Post URL</label>
+                        <input type="text" class="form-input" id="interactPostUrl" placeholder="https://linkedin.com/feed/update/...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Comment (for commenting)</label>
+                        <textarea class="form-textarea" id="interactComment" placeholder="Great post!" rows="2"></textarea>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn--primary" onclick="likePost()">👍 Like</button>
+                        <button class="btn btn--secondary" onclick="commentPost()">💬 Comment</button>
+                        <button class="btn btn--secondary" onclick="sharePost()">🔄 Share</button>
+                        <button class="btn btn--danger" onclick="deletePost()">🗑️ Delete</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="margin-top:1.5rem;">
+                <h3 class="card__title">My Posts</h3>
+                <button class="btn btn--secondary btn--small" onclick="loadMyPosts()">Refresh</button>
+                <div id="myPostsList" class="result-list" style="margin-top:0.75rem;"></div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="section" id="section-search">
+            <div class="card">
+                <h3 class="card__title">Search LinkedIn</h3>
+                <div class="tabs" id="searchTabs">
+                    <button class="tab active" data-tab="people" onclick="switchSearchTab('people')">People</button>
+                    <button class="tab" data-tab="companies" onclick="switchSearchTab('companies')">Companies</button>
+                    <button class="tab" data-tab="jobs" onclick="switchSearchTab('jobs')">Jobs</button>
+                    <button class="tab" data-tab="posts" onclick="switchSearchTab('posts')">Posts</button>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex:1;">
+                        <input type="text" class="form-input" id="searchQuery" placeholder="Search query...">
+                    </div>
+                    <button class="btn btn--primary" onclick="performSearch()">Search</button>
+                </div>
+                <div id="searchResults" class="result-list" style="margin-top:1rem;"></div>
+            </div>
+        </section>
+
+        <!-- Jobs Section -->
+        <section class="section" id="section-jobs">
+            <div class="grid grid--2">
+                <div class="card">
+                    <h3 class="card__title">Job Search</h3>
+                    <div class="form-group">
+                        <label class="form-label">Keywords</label>
+                        <input type="text" class="form-input" id="jobQuery" placeholder="Software Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-input" id="jobLocation" placeholder="Remote">
+                    </div>
+                    <button class="btn btn--primary" onclick="searchJobs()">Search Jobs</button>
+                </div>
+                <div class="card">
+                    <h3 class="card__title">Job Actions</h3>
+                    <div class="form-group">
+                        <label class="form-label">Job URL</label>
+                        <input type="text" class="form-input" id="jobActionUrl" placeholder="https://linkedin.com/jobs/view/...">
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn--secondary" onclick="viewJobDetails()">📋 Details</button>
+                        <button class="btn btn--primary" onclick="saveJob()">💾 Save</button>
+                        <button class="btn btn--accent" onclick="applyJob()">📨 Easy Apply</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="margin-top:1.5rem;">
+                <h3 class="card__title">Job Results</h3>
+                <div id="jobResults" class="result-list"></div>
+            </div>
+        </section>
+
+        <!-- Feed Section -->
+        <section class="section" id="section-feed">
+            <div class="grid grid--2">
+                <div class="card">
+                    <h3 class="card__title">Get Feed Posts</h3>
+                    <div class="form-group">
+                        <label class="form-label">Number of Posts</label>
+                        <input type="number" class="form-input" id="feedCount" value="10" min="1" max="50">
+                    </div>
+                    <button class="btn btn--primary" onclick="getFeed()">Get Posts</button>
+                    <div id="feedList" class="result-list" style="margin-top:0.75rem;"></div>
+                </div>
+                <div class="card">
+                    <h3 class="card__title">Feed Actions</h3>
+                    <p class="text-secondary" style="margin-bottom:0.75rem;">Scroll the feed or auto-engage with posts.</p>
+                    <div class="btn-group">
+                        <button class="btn btn--primary" onclick="scrollFeed()">Scroll Feed</button>
+                        <button class="btn btn--accent" onclick="autoInteractFeed()">Auto-Engage (5 likes)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notifications Section -->
+        <section class="section" id="section-notifications">
+            <div class="card">
+                <h3 class="card__title">Notifications</h3>
+                <button class="btn btn--primary" onclick="loadNotifications()">🔔 Load Notifications</button>
+                <div id="notificationsList" class="result-list" style="margin-top:1rem;"></div>
+            </div>
+        </section>
+
+        <!-- Campaigns Section -->
+        <section class="section" id="section-campaigns">
+            <div class="grid grid--2">
+                <div class="card">
+                    <h3 class="card__title">Create Campaign</h3>
+                    <div class="form-group">
+                        <label class="form-label">Campaign Name</label>
+                        <input type="text" class="form-input" id="campaignName" placeholder="My Growth Campaign">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Campaign Type</label>
+                        <select class="form-input" id="campaignType" onchange="loadCampaignConfigFields()">
+                            <option value="">Select type...</option>
+                        </select>
+                    </div>
+                    <div id="campaignConfigFields"></div>
+                    <button class="btn btn--primary" onclick="createCampaign()">Create Campaign</button>
+                </div>
+                <div class="card">
+                    <h3 class="card__title">Active Campaigns</h3>
+                    <button class="btn btn--secondary btn--small" onclick="loadCampaigns()">Refresh</button>
+                    <div id="campaignsList" class="result-list" style="margin-top:0.75rem;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section class="section" id="section-settings">
+            <div class="card">
+                <h3 class="card__title">Configuration</h3>
+                <div id="settingsForm"></div>
+                <button class="btn btn--primary" onclick="saveSettings()" style="margin-top:1rem;">Save Configuration</button>
+            </div>
+        </section>
+
+        <!-- Log Panel -->
+        <div class="log-panel" id="logPanel">
+            <div class="log-panel__header">
+                <span>📋 Live Activity Log</span>
+                <button class="btn btn--small btn--ghost" onclick="toggleLog()">▼</button>
+            </div>
+            <div class="log-panel__body" id="logBody">
+                <pre id="logContent"></pre>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
