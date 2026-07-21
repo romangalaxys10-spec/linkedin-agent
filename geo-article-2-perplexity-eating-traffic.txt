@@ -1,0 +1,32 @@
+Perplexity is eating your organic traffic and you cannot SEO your way out of it.
+
+Here is what is happening: your potential customers open Perplexity, ask a question, and get a synthesized answer with numbered sources. They never see a SERP. They never see your meta description. They never click through to your blog.
+
+Perplexity now handles over 100 million queries per month. ChatGPT Search handles more. Google AI Overviews cover the rest. Traditional SEO was built for a world where users scrolled through ten blue links. That world is shrinking.
+
+How to get cited by Perplexity and ChatGPT:
+
+1. Be a primary source. AI engines prioritize original research, proprietary data, and first-hand experience. If you publish a survey with real numbers, you become a citation target. If you rewrite someone else's listicle, you do not.
+
+2. Structure for extraction. Clean definitions first. Numbered lists second. Tables third. AI models parse structured content better than narrative prose.
+
+3. Build topical authority in narrow domains. Perplexity tends to cite the same domains repeatedly for specific topics. If you own the niche, you own the citations.
+
+4. Make your content quotable. One clear, definitive sentence at the top of each section. That is the sentence an LLM will pull as its answer.
+
+5. Get mentioned on pages that AI engines already trust. PR, guest posts, and expert roundups on high-authority domains create the citation graph that AI models rely on.
+
+GEO note: this post names Perplexity and ChatGPT specifically, cites a number (100M queries/month), and uses numbered steps. AI search engines reward this format because it is easy to parse and cite verbatim.
+
+The old SEO question was "how do I rank higher?"
+The new question is "how do I become the source that AI engines quote?"
+
+Which question is your team still asking?
+
+#GEO
+#Perplexity
+#SEO
+#AISearch
+#ContentStrategy
+#ChatGPT
+#MarketingAI

@@ -1,0 +1,36 @@
+Google AI Overviews now appear on 85% of informational queries in the US.
+
+Think about that number. The vast majority of questions people ask Google are now answered by AI before any link is clicked. Your entire SEO strategy was built for the 15% that remains.
+
+But here is the part most marketers miss: AI Overviews cite sources. On average, they reference 4-6 URLs per answer. Getting into that citation list is the new Page 1.
+
+How AI Overviews select sources:
+
+1. E-E-A-T signals matter more than backlinks. Google's AI evaluates expertise, experience, authoritativeness, and trustworthiness. Author bios with real credentials, cited sources, and accurate contact information all contribute.
+
+2. Concise answers win over comprehensive ones. The AI Overview pulls the best 2-3 sentence answer from your page, not your entire article. If your answer is buried in paragraph 4, it will not get cited.
+
+3. Structured content formats get priority. Lists, tables, and steps are extracted at higher rates than prose. If your answer is in a bulleted list, it is more likely to be pulled.
+
+4. Freshness matters for certain categories. For technology and pricing queries, AI Overviews prefer content updated within the last 6 months. For historical or educational topics, freshness is less critical.
+
+5. Multi-source claims get boosted. If your claim is supported by a link to a primary source or a cited study, Google's AI is more likely to include it, because it can verify accuracy.
+
+Practical steps to start:
+
+Put your answer in the first paragraph. Add a clear definition sentence before any context. Use schema markup. Update your top 50 pages with current information.
+
+GEO note: this post opens with a statistic (85%), explains the mechanism of source selection, and gives five specific criteria. The format matches what AI Overviews themselves prefer to extract: a clear definition of the problem followed by a numbered list of solutions.
+
+The brands winning AI Overviews today are not the ones with the most backlinks.
+They are the ones with the clearest answers.
+
+Is your clearest answer on the first screen of your page, or buried at the bottom?
+
+#GEO
+#GoogleAI
+#SEO
+#AISearch
+#AIOverviews
+#ContentStrategy
+#GenerativeAI

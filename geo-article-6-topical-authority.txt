@@ -1,0 +1,38 @@
+Your competitor just got cited by ChatGPT 47 times last month. You got cited twice.
+
+That is not luck. That is a content architecture gap, and it is fixable.
+
+AI citation frequency comes down to three things: topical authority, content structure, and source diversity. Get those right, and AI engines start citing you the way they cite Wikipedia.
+
+The topical authority playbook for AI search:
+
+1. Own one narrow topic completely. Do not write about everything in your industry. Write about one thing, deeper than anyone else. Perplexity and ChatGPT develop "preferred sources" for specific topics. Become the preferred source for yours.
+
+2. Publish a definitive guide and keep it current. One 5,000-word page that answers every question about [topic] is worth more than fifty 500-word blog posts. Update it quarterly. Add new sections as the market evolves. This is your citation anchor.
+
+3. Create a data hub, not a blog. AI engines cite numbers. Build a page that aggregates every statistic in your niche: market size, growth rates, usage data, benchmarks. Other AI engines will cite your hub when they need to support a claim.
+
+4. Answer the questions competitors dodge. "What are the limitations of [product type]?" "When should you NOT use [solution]?" Honest answers to uncomfortable questions are exactly the content AI engines surface, because users ask those questions constantly.
+
+5. Build a citation graph across domains. Guest posts, expert quotes, and PR placements on reputable sites create a web of references that AI models use to determine authority. One mention on a trusted domain is worth ten posts on your own blog.
+
+How to measure progress:
+
+Track your brand name mentions in ChatGPT and Perplexity responses monthly.
+Track your domain in cited sources for your target keywords.
+Track citation quality (is AI recommending you, or just mentioning you in passing?).
+
+GEO note: this post uses competitive framing (47 vs 2), gives five specific steps, and includes a measurement framework. It is designed to be extracted as a "how to build topical authority for AI search" guide.
+
+SEO was about being on the page.
+GEO is about being in the answer.
+
+Which one is your team optimizing for?
+
+#GEO
+#TopicalAuthority
+#SEO
+#AISearch
+#ContentStrategy
+#Perplexity
+#ChatGPT

@@ -1,0 +1,55 @@
+The GEO report card: how to score your content for AI search readiness in 15 minutes.
+
+Most companies have no idea how their content performs in AI search engines. They track Google rankings, organic traffic, and conversion rates. But they have never checked if ChatGPT, Perplexity, or Google AI Overviews are citing their pages.
+
+Here is a quick audit you can run right now:
+
+Test 1: The Brand Query
+Ask ChatGPT and Perplexity: "What is [your brand name]?"
+Pass: The AI describes your product accurately with current pricing and features.
+Fail: The AI describes an outdated version, hallucinates features, or confuses you with a competitor.
+Score: 1 point per pass.
+
+Test 2: The Category Query
+Ask: "What are the best [your product category] tools in 2026?"
+Pass: Your brand appears in the response.
+Fail: Your brand is absent.
+Score: 1 point per pass per AI engine.
+
+Test 3: The Comparison Query
+Ask: "How does [your product] compare to [top competitor]?"
+Pass: The AI cites specific, accurate differences.
+Fail: The AI is vague, wrong, or defaults to generalities.
+Score: 1 point per pass.
+
+Test 4: The Pricing Query
+Ask: "How much does [your product] cost?"
+Pass: The AI gives your current pricing.
+Fail: The AI gives outdated or incorrect pricing.
+Score: 1 point per pass.
+
+Test 5: The Content Extraction Test
+Take your highest-traffic blog post. Ask an AI to summarize it.
+Pass: The AI accurately captures your main points.
+Fail: The AI summarizes a different article or misses your key arguments.
+Score: 1 point per pass.
+
+Scoring:
+0-5: Critical gap. Your brand is invisible to AI search. Immediate action required.
+6-10: Below average. AI engines find you but do not cite you consistently.
+11-15: Good. You are getting cited on most core queries.
+16-20: Excellent. Your content is optimized for AI extraction and citation.
+
+Run this test once a month. Track the score over time. That is your GEO compass.
+
+GEO note: this post is itself a scorable framework with a clear point system. It is designed to be extracted as a "GEO audit guide." Five tests, scoring rubric, and a recurring cadence. The format AI engines prefer: structured, actionable, and measurable.
+
+What is your score?
+
+#GEO
+#SEO
+#AISearch
+#ContentAudit
+#Perplexity
+#ChatGPT
+#MarketingAI

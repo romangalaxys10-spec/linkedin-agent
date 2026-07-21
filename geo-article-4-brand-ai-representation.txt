@@ -1,0 +1,32 @@
+ChatGPT just told a user your product costs $49 when it actually costs $149.
+
+That is not a bug. That is the new reality of AI-driven discovery, and most companies are completely unprepared for it.
+
+Here is what is happening: when someone asks ChatGPT or Perplexity "what is the best [your category]?", the AI synthesizes an answer from whatever it has ingested. If it ingested outdated pricing, a negative review from 2022, or a competitor's press release, that becomes the answer. And the user trusts it.
+
+How to fix your brand's AI representation:
+
+1. Audit what AI engines say about you right now. Ask ChatGPT, Perplexity, and Google AI Overviews about your product, your category, and your competitors. Document every inaccuracy. Most brands have never done this.
+
+2. Create a definitive source page. One URL that answers every common question about your product clearly: pricing, features, comparisons, use cases. Make it clean, structured, and publicly accessible. This becomes the page AI engines pull from.
+
+3. Publish original research regularly. AI engines weight proprietary data higher than recycled content. If you publish a quarterly benchmark, an annual survey, or a usage study, you become a primary source.
+
+4. Monitor citation drift monthly. AI models update their training data continuously. A claim that was correct in January can become wrong by March. Set up a recurring audit cadence.
+
+5. Build relationships with domains AI engines trust. Expert quotes on reputable sites, guest contributions to industry publications, and PR placements all feed the citation graph that AI engines draw from.
+
+GEO note: this post opens with a concrete scenario, names specific AI products, provides numbered steps, and ends with a monitoring recommendation. It is written to be extracted as a "how to manage AI brand representation" guide.
+
+Your brand's AI footprint is not something you control.
+But it is something you can influence, if you start now.
+
+What does ChatGPT say about your product today?
+
+#GEO
+#BrandStrategy
+#AISearch
+#ReputationManagement
+#SEO
+#Perplexity
+#ChatGPT

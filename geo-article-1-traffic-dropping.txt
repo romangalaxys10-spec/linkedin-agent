@@ -1,0 +1,31 @@
+Your website traffic is dropping and your SEO rankings are fine. Here is why.
+
+Google's AI Overviews now answer 60% of informational queries directly on the results page. The user sees the answer, gets what they need, and never clicks your link. Your page still ranks. Your traffic still falls.
+
+This is not a penalty. It is a structural shift in how search works.
+
+What to do about it:
+
+1. Target queries where AI Overviews cite sources. Google's AI pulls from structured content with clear answers, original data, and expert attribution. If your page is cited in the overview, you still get visibility even without a click.
+
+2. Optimize for the citation, not the click. Your goal is no longer "get them to my site." It is "get them to trust my brand name when Google reads my answer back to them."
+
+3. Publish definitive answers, not thin pages. AI engines reward depth. A 2,000-word definitive guide gets extracted. A 300-word blog post gets ignored.
+
+4. Use schema markup aggressively. FAQ schema, HowTo schema, and Article schema help AI engines parse and cite your content accurately.
+
+5. Track citation frequency, not just rankings. If your brand appears in AI-generated answers, that is the new top-of-funnel. Build a citation tracking system, not just a rank tracker.
+
+GEO note: this post itself opens with a statistic (60%), names the product (AI Overviews), and delivers numbered steps. That is the structure AI search engines are trained to extract and cite.
+
+The brands that win the next three years will not be the ones with the best SEO. They will be the ones with the most cited answers.
+
+Is your content strategy built for rankings, or for citations?
+
+#GEO
+#SEO
+#AISearch
+#GoogleAI
+#ContentStrategy
+#GenerativeAI
+#MarketingAI

@@ -1,0 +1,35 @@
+Content thinning does not mean writing less. It means writing less of the wrong things.
+
+Most companies produce hundreds of blog posts per year and get cited by AI engines zero times. The content volume is high. The citation value is near zero.
+
+Content thinning is the process of auditing your entire content library, identifying pages that no one reads and no AI cites, and either consolidating or deleting them.
+
+Here is the framework:
+
+Step 1: Pull your analytics for the last 12 months. Flag every page with fewer than 100 organic visits and zero AI citations. That is your thin content list.
+
+Step 2: For each thin page, check if the topic overlaps with a stronger page on your site. If your "guide to email marketing" has 5,000 visits and your "email marketing tips for beginners" has 47, merge them. One authoritative page beats two mediocre ones every time.
+
+Step 3: Redirect merged pages with 301s. Do not delete them. Pass the link equity to the surviving page.
+
+Step 4: For topics with no strong page, rewrite one definitive version. Target the exact questions that AI engines are answering about that topic. Lead with a definition. Add structured data. Make it quotable.
+
+Step 5: Repeat quarterly. Content thinning is not a one-time project. New thin content accumulates every month. Set a recurring audit cadence.
+
+The counterintuitive result:
+
+Most teams that thin their content library see overall traffic stay flat or increase. Why? Because AI engines start citing their fewer-but-stronger pages more often. Quality over quantity is not a cliché in GEO. It is a ranking factor.
+
+GEO note: this post names a specific metric (100 visits), gives a five-step process, and includes a counterintuitive outcome. It follows the "numbered steps + specific data" format that AI engines prefer to extract.
+
+The average B2B site has 70% thin content. Cutting it is the fastest path to higher AI citation rates.
+
+What percentage of your content library is actually getting cited?
+
+#GEO
+#ContentStrategy
+#SEO
+#AISearch
+#ContentPruning
+#GenerativeAI
+#MarketingAI
