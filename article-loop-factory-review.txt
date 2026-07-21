@@ -1,0 +1,84 @@
+Loop Factory: a skill for engineers who got tired of agents that hallucinate "done"
+
+I spent the last few weeks shipping agent loops for content, research, and ops work. Same pattern every time. A trigger. An LLM call. Then trust. Every loop eventually broke because the model self-reported success and nobody checked.
+
+So I open-sourced the fix. It is called Loop Factory.
+
+What it actually is
+
+A protocol. Not a framework. Not a runtime. A markdown file you drop into any repo, and any coding agent (Claude Code, Cursor, Windsurf, Copilot, Codex, Grok, Gemini) picks it up and starts designing loops the same way.
+
+The thesis is one sentence. A loop is not a script with an LLM inside. A loop is a closed automation with a trigger, an execution, and a verification gate. Miss any of the three and you have a script pretending to be a loop.
+
+The 7-phase workflow
+
+Phase 0 Brainstorm. Optional but recommended. Scans your repo for seven signals of repetition (commands run 5+ times a week, files that commit together, CI failures that repeat, manual copy-paste, review comments that loop, calendar-driven work, error-prone handoffs) and surfaces 3 to 7 loop candidates you didn't think to ask for. Scores each on Value, Feasibility, Risk. Recommends top 2.
+
+Phase 1 Frame. Write one sentence. Whenever X, the agent will Y, then verify Z, stopping when W. If you cannot write this sentence, you do not have a loop.
+
+Phase 2 Design. Fill the spec. Trigger, execution steps (atomic, ordered), verification gate (command, pass, fail, timeout), retry policy, stop conditions, cost ceiling, failure mode.
+
+Phase 3 Score. Five dimensions, 1 to 5 each. Value, Verifiability, Cost efficiency, Failure safety, Reusability. Ship minimum: total >= 15 AND Verifiability >= 4 AND Failure safety >= 3. Below that, the loop goes back to Design.
+
+Phase 4 Build. Compile to whatever host the user runs. Same spec, many targets.
+
+Phase 5 Verify. Run the loop on a fixture. Confirm it triggers, executes, stops on the verification condition, honors the budget, fails safe on bad input.
+
+Phase 6 Ship. Tag a version. Write a loop README. Commit.
+
+Phase 7 Reflect. After the first real run, answer four questions. Did the verification gate fire at the right time? Did cost stay under ceiling? Did any unpredicted failure mode occur? Should retry policy change?
+
+What I borrowed
+
+Three open skills shaped this one.
+
+The last30days-skill repo by mvanhorn showed me the multi-plugin manifest pattern. One skill, many hosts. I shipped .claude-plugin, .codex-plugin, .grok-plugin, and gemini-extension.json on day one because of that repo.
+
+The negotiation-war-room-skill by coinluu showed me how a protocol-only skill should be structured. frameworks for mental models, playbooks for scenarios, templates for fill-in-the-blank, tests to verify the agent understood. I also borrowed MESO, the multiple equivalent simultaneous offers idea, and used it as the structural inspiration for the brainstorm mode generating 3 to 7 candidates instead of one.
+
+The CLAUDE-FABLE-5 leak confirmed the pattern of numbered sections and explicit refusal handling. Loop Factory refuses to design loops without a verification gate, without a cost ceiling, that target production without staging, that do irreversible things without a human checkpoint, or that self-modify their own verification. Every refusal comes with a safer alternative.
+
+The four ideas that make it work
+
+1. Verification before execution planning. You decide how you will know it worked before you decide what to do. This is the single biggest fix to the "script with an LLM inside" problem. Tests, linters, type checkers, diffs, external API responses, metric thresholds. Objective gates beat self-report every time.
+
+2. Cost as a first-class constraint. Every loop type has a default ceiling. Lint fix 5k tokens. Test fix 20k. Refactor 50k. Doc gen 15k. Review 30k. Brainstorm 10k. Hit the ceiling, the loop stops, logs partial result, emits BUDGET_EXHAUSTED. Never silently exceed budget. A loop that runs every save with no ceiling can rack up hundreds of dollars in a day. This is how you make loops safe to leave running.
+
+3. Failure is the default. Design the failure path first. The success path is a special case. Default failure mode is log + notify. Never silent.
+
+4. Small loops compose. Three small loops chained beat one giant loop. Pipeline, fan-out, feedback, escalation. Each loop keeps its own verification gate. A chain is only as trustworthy as its weakest gate.
+
+The six playbooks shipping in v0.1
+
+Lint fix on save. Test fix on PR. Refactor with behavior preservation (rolls back on any test output diff). Doc gen for exported symbols. PR review that posts structured comments. Brainstorm-to-loop handoff.
+
+Each playbook ships with the full 11-field contract at the bottom. Statement, trigger, execution, verification, retry, stop, cost, failure, score, host, risks. No hand-waving.
+
+What is deliberately missing
+
+No runtime. No SDK. No npm install. No pip install. Loop Factory is markdown you read. Your existing agent does the work. This is a feature, not a gap. It works in every IDE and every agent because it is just rules.
+
+No infinite loops. Hard iteration cap on every loop regardless of logic.
+
+No silent retries. Every retry logs the failure reason.
+
+No loops that touch production without a staging path. The protocol refuses.
+
+No loops that do irreversible things without a human checkpoint. The protocol refuses.
+
+Where to get it
+
+GitHub: github.com/roman-ryzenadvanced/loop-factory
+
+Claude Code: /plugin marketplace add roman-ryzenadvanced/loop-factory
+Any other agent: npx skills add roman-ryzenadvanced/loop-factory -g
+
+MIT. Take it, fork it, ship your own playbooks. PRs welcome if they follow the contract.
+
+The question I am sitting with
+
+Every "agent framework" right now is competing on primitives. Better tools. Better memory. Better planning. Almost none of them are competing on verification. The hypothesis baked into Loop Factory is that the next jump in agent reliability does not come from smarter models. It comes from disciplines like this one. Trigger, execution, verification, budget, failure mode. Every time. No exceptions.
+
+If you are shipping agent loops at work, what does your verification gate look like today? Is it objective, or is it the model telling you it succeeded?
+
+#AgentLoops #AIAgents #Automation #LLM #PromptEngineering #ClaudeCode #Cursor #Copilot #DeveloperTools #OpenSource #Skill
