@@ -229,6 +229,42 @@ The agent includes built-in protections:
 
 > **Warning:** Excessive automation may violate LinkedIn's Terms of Service. Use responsibly and keep rate limits conservative.
 
+## Changelog
+
+All notable changes to this project will be documented in this section.
+
+### [0.2.0] - 2026-07-21
+
+#### Added
+- Reliable post composer route via `/preload/sharebox/`
+- JavaScript `execCommand('insertText')` for robust text injection into Quill editors
+- Fallback mechanism: direct route → feed-based approach
+- Multi-selector support for comments and shares
+
+#### Fixed
+- `content.py`: Fixed bug in `_upload_post_image()` (file_path undefined, now uses `path` parameter)
+- Quote handling for post text in logging
+
+#### Changed
+- `create_post()` now uses JavaScript injection by default
+- `comment_on_post()` prioritizes JS injection over human typing
+
+### [0.1.1] - 2026-07-21
+
+#### Fixed
+- Variable name bug in `_upload_post_image()` (file_path → path)
+
+### [0.1.0] - 2026-07-20
+
+#### Added
+- Initial release with complete agent suite
+- 6 automation modules: profile, network, messaging, content, search, feed
+- Job search and Easy Apply functionality
+- Campaign engine with 6 campaign types
+- Web dashboard with WebSocket real-time logging
+- CLI interface with 20+ commands
+- Rate limiting and session cloning
+
 ## Troubleshooting
 
 | Issue | Solution |
