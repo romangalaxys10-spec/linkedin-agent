@@ -1,0 +1,61 @@
+The 5 Discord Bots Every AI Company Needs (And How to Set Them Up)
+
+Your AI startup just hit 1,000 Discord members.
+
+The chaos starts.
+
+Spam. Tickets piling up. Questions repeated 50 times. No way to track who's actually active.
+
+Sound familiar?
+
+I've watched this exact pattern kill momentum in dozens of AI communities. The product works. The users want to engage. But the infrastructure isn't there.
+
+Here are the 5 bots I install on day one:
+
+1. Moderation Bot (Carl-bot or AutoMod)
+• Spam filtering
+• Word filters for AI-specific abuse (jailbreak tutorials, prompt injection sharing)
+• Raid protection when your server gets featured on Product Hunt
+
+2. Support Bot (Ticket Tool or Pylon)
+• Structured ticket system (kills the chaos in #help)
+• FAQ lookup before a ticket is even created
+• Escalation paths to engineering when needed
+
+3. Engagement Bot (MEE6 or Arcane)
+• Role rewards for helpful members
+• Activity leveling that gamifies participation
+• Tracks who your real power users actually are
+
+4. AI Assistant Bot (custom, powered by your own model)
+• Answers questions from your docs automatically
+• Summarizes long threads for new members
+• 24/7 first-line support while humans sleep
+
+5. Analytics Bot (Statbot or Common Room)
+• Daily engagement reports
+• Identifies your top 1% contributors
+• Measures community health, not vanity metrics
+
+The order matters.
+
+→ Start with moderation (protect the space)
+→ Then support (help users)
+→ Then engagement (reward contributors)
+→ Then AI assistant (scale yourself)
+→ Then analytics (measure and iterate)
+
+Most AI founders install 0 of these.
+
+Then wonder why their Discord feels dead.
+
+What's in your stack?
+
+#Discord
+#Bots
+#Automation
+#CommunityManagement
+#AI
+#TechStack
+#DevRel
+#StartupTools

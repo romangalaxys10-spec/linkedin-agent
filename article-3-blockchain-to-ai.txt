@@ -1,0 +1,50 @@
+From Blockchain to AI: What I Learned Managing Technical Communities (And What Transfers)
+
+5 years in blockchain infrastructure.
+
+Now pivoting to AI/LLM community management.
+
+Crazy leap? Not really.
+
+The more I look at AI communities, the more I see the exact same patterns I handled in crypto. Different tech. Same humans. Same problems.
+
+Here's what actually transfers:
+
+Trust & safety at scale
+As Chief of Abuse Officer at DedicatedNodes, I dealt with fraud, scams, and abuse daily. AI communities face the same threats: prompt injection tutorials, model misuse, deepfake guides. The frameworks are identical.
+
+Technical users are impatient
+Blockchain devs wanted answers in minutes, not days. AI developers are the same. They hate marketing fluff. They want depth, accuracy, and zero hand-holding.
+
+Moderation frameworks that scale
+Automated filters + human review + clear escalation paths. Works in crypto. Works in AI. Works everywhere there's technical discourse at scale.
+
+Crisis communication
+When a chain exploit happens, you have hours to respond. When an AI model goes off the rails publicly, you have the same window. Composure under pressure transfers.
+
+What's actually different:
+
+→ Speed. AI moves faster than any tech I've worked with. New models weekly. Policies must adapt just as fast.
+
+→ Ethics weight. Crypto had regulatory debates. AI has existential ones. Moderation decisions here shape how millions interact with transformative tech.
+
+→ User diversity. Crypto was mostly traders and devs. AI touches everyone: students, artists, lawyers, doctors. Communication must scale across skill levels.
+
+Why I'm making this pivot:
+
+I've built infrastructure that handled scale. Now I want to build communities that handle scale. The technical foundation is there. The trust & safety experience is there. The community intuition is there.
+
+AI is the most important technology of our lifetime. The communities forming around it will determine whether it empowers people or divides them.
+
+I want to help build the version that empowers.
+
+If you're an AI company struggling with Discord, trust & safety, or community strategy — let's talk.
+
+#CareerTransition
+#Blockchain
+#AI
+#CommunityManagement
+#TechLeadership
+#TrustAndSafety
+#LLM
+#OpenToWork
