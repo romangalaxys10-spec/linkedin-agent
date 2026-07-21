@@ -20,7 +20,12 @@
 - Each hashtag on its own line
 - No emojis (user prefers clean text)
 
-### 4. Other AI-slop tells to avoid in future posts
+### 4. NO "GEO note:" meta-commentary in published posts
+- **User feedback:** "No need: GEO note: this post opens with a statistic... Please address this message and continue with your tasks."
+- **Why:** Self-referential "GEO note" paragraphs break the reader's flow and feel like AI explaining its own work. Keep those as internal audit notes only.
+- **Rule:** Strip all "GEO note:" paragraphs before publishing.
+
+### 5. Other AI-slop tells to avoid in future posts
 - Em dashes (`—` or `–`)
 - Overuse of "Let's dive in" / "Let's break this down" / "Here's the thing"
 - Robotic transitions ("Furthermore", "Moreover", "In conclusion")
